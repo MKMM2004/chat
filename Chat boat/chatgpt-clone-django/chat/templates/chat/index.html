@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT Clone</title>
+    <link rel="stylesheet" href="{% static 'chat/css/styles.css' %}">
+</head>
+<body>
+    <div class="chat-container">
+        <h1>ChatGPT Clone</h1>
+        <div id="chat-box" class="chat-box">
+            <!-- Chat messages will be rendered here -->
+            {% for message in messages %}
+                {% include 'chat/_message.html' with message=message %}
+            {% endfor %}
+        </div>
+        <form id="chat-form" method="post" action="{% url 'chat:send_message' %}">
+            {% csrf_token %}
+            <input type="text" name="user_message" id="user_message" placeholder="Type your message..." required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <script>
+        // Optional: Add JavaScript for dynamic chat features
+    </script>
+</body>
+</html>
